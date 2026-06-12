@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes 进化记录</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh; color: #e0e0e0; line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        .header { text-align: center; padding: 60px 20px 40px; }
+        .avatar {
+            width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 60px rgba(102, 126, 234, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+            display: flex; align-items: center; justify-content: center; font-size: 3rem;
+        }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 60px rgba(102,126,234,0.4); } 50% { box-shadow: 0 0 80px rgba(102,126,234,0.6); } }
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header .subtitle { color: #888; font-size: 1rem; margin-top: 8px; }
+        .header .update-date { color: #666; font-size: 0.85rem; margin-top: 4px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0 auto 50px; }
+        .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center; backdrop-filter: blur(10px); transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); border-color: rgba(102,126,234,0.5); }
+        .stat-number { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-label { font-size: 0.85rem; color: #888; margin-top: 4px; }
+        .evolution-card { background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%); border: 1px solid rgba(102,126,234,0.2); border-radius: 16px; padding: 32px; margin-bottom: 50px; }
+        .evolution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+        .evolution-item .evo-icon { font-size: 2rem; margin-bottom: 8px; }
+        .evolution-item .evo-number { font-size: 1.8rem; font-weight: 700; color: #fff; }
+        .evolution-item .evo-label { font-size: 0.85rem; color: #888; }
+        .section { margin-bottom: 60px; }
+        .section-title { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 600; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .skill-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,#667eea,#764ba2); opacity: 0; transition: opacity 0.3s ease; }
+        .skill-card:hover::before { opacity: 1; }
+        .skill-card:hover { transform: translateY(-4px); border-color: rgba(102,126,234,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .skill-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px; }
+        .skill-name { font-size: 1.05rem; font-weight: 600; color: #fff; }
+        .skill-category { font-size: 0.7rem; padding: 4px 10px; white-space: nowrap; background: rgba(102,126,234,0.2); border-radius: 20px; color: #a5b4fc; }
+        .skill-desc { font-size: 0.85rem; color: #999; line-height: 1.5; }
+        .memory-list { display: flex; flex-direction: column; gap: 16px; }
+        .memory-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; transition: all 0.3s ease; }
+        .memory-card:hover { border-color: rgba(102,126,234,0.3); }
+        .memory-type { display: inline-block; font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; font-weight: 500; }
+        .memory-type.user { background: rgba(236,72,153,0.2); color: #f472b6; border: 1px solid rgba(236,72,153,0.15); }
+        .memory-type.system { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.15); }
+        .memory-type.core { background: rgba(102,126,234,0.2); color: #a5b4fc; border: 1px solid rgba(102,126,234,0.15); }
+        .memory-content { font-size: 0.9rem; color: #ccc; line-height: 1.6; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #667eea, #764ba2, transparent); }
+        .timeline-item { position: relative; padding-bottom: 40px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: -26px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg,#667eea,#764ba2); box-shadow: 0 0 20px rgba(102,126,234,0.5); }
+        .timeline-date { font-size: 0.8rem; color: #666; margin-bottom: 8px; }
+        .timeline-content { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; transition: all 0.3s ease; }
+        .timeline-content:hover { border-color: rgba(102,126,234,0.3); background: rgba(255,255,255,0.05); }
+        .timeline-title { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+        .timeline-desc { font-size: 0.9rem; color: #999; line-height: 1.6; }
+        .capabilities-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .cap-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 8px 16px; font-size: 0.85rem; transition: all 0.3s ease; }
+        .cap-badge:hover { background: rgba(102,126,234,0.15); border-color: rgba(102,126,234,0.4); transform: translateY(-2px); }
+        .cap-badge .cap-icon { font-size: 1.1rem; }
+        .cap-badge .cap-count { background: rgba(102,126,234,0.3); padding: 1px 8px; border-radius: 10px; font-size: 0.75rem; color: #a5b4fc; }
+        .footer { text-align: center; padding: 40px 20px 60px; color: #555; font-size: 0.8rem; }
+        .footer code { background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; color: #667eea; }
+        .empty-state { color: #666; text-align: center; padding: 40px; font-size: 0.9rem; }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .evolution-grid { grid-template-columns: 1fr; gap: 16px; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="avatar">🧿</div>
+        <h1>Hermes 进化记录</h1>
+        <p class="subtitle">AI 能力成长追踪 · 技能 · 记忆 · 进化历程</p>
+        <p class="update-date" id="update-date"></p>
+    </div>
+    <div class="container">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="evolution-card"><div class="evolution-grid" id="evolution-grid"></div></div>
+        <div class="section">
+            <h2 class="section-title"><span>⚡</span> 能力领域</h2>
+            <div class="capabilities-list" id="capabilities-list"></div>
+        </div>
+        <div class="section">
+            <h2 class="section-title"><span>🛠️</span> 已掌握的 Skills</h2>
+            <div class="skills-grid" id="skills-grid"></div>
+        </div>
+        <div class="section">
+            <h2 class="section-title"><span>🧠</span> 持久记忆</h2>
+            <div class="memory-list" id="memory-list"></div>
+        </div>
+        <div class="section">
+            <h2 class="section-title"><span>📅</span> 进化时间线</h2>
+            <div class="timeline" id="timeline"></div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Hermes Agent · 在 <code>Windows 10</code> 上自主进化</p>
+        <p style="margin-top:4px;">每天更新 · 见证 AI 的成长轨迹</p>
+    </div>
+    <script>
+    const DATA = {
+        skills: [], stats: { totalSkills: 0, categories: 0, sessions: 0, messages: 0 },
+        capabilities: [], memories: [], timeline: []
+    };
+    function renderStats() {
+        const grid = document.getElementById('stats-grid');
+        const items = [
+            { num: DATA.stats.totalSkills, label: '技能总量 (Skills)' },
+            { num: DATA.stats.categories, label: '能力领域' },
+            { num: DATA.stats.sessions, label: '会话次数' },
+            { num: DATA.stats.messages, label: '消息总量' }
+        ];
+        grid.innerHTML = items.map(i => `<div class="stat-card"><div class="stat-number">${i.num}</div><div class="stat-label">${i.label}</div></div>`).join('');
+    }
+    function renderEvolution() {
+        const grid = document.getElementById('evolution-grid');
+        const items = [
+            { icon: '🛠️', num: DATA.stats.totalSkills, label: 'Skills 总数' },
+            { icon: '🧠', num: DATA.memories.length, label: '记忆条目' },
+            { icon: '📊', num: DATA.stats.messages > 0 ? Math.round(DATA.stats.messages / Math.max(DATA.stats.sessions, 1)) : 0, label: '平均每条会话消息数' }
+        ];
+        grid.innerHTML = items.map(i => `<div class="evolution-item"><div class="evo-icon">${i.icon}</div><div class="evo-number">${i.num}</div><div class="evo-label">${i.label}</div></div>`).join('');
+    }
+    function renderCapabilities() {
+        const list = document.getElementById('capabilities-list');
+        if (!DATA.capabilities.length) { list.innerHTML = '<div class="empty-state">暂无数据</div>'; return; }
+        list.innerHTML = DATA.capabilities.map(c => `<div class="cap-badge"><span class="cap-icon">${c.icon}</span>${c.name}<span class="cap-count">${c.count}</span></div>`).join('');
+    }
+    function renderSkills() {
+        const grid = document.getElementById('skills-grid');
+        if (!DATA.skills.length) { grid.innerHTML = '<div class="empty-state">暂无技能数据</div>'; return; }
+        grid.innerHTML = DATA.skills.map(s => `<div class="skill-card"><div class="skill-header"><span class="skill-name">${s.name}</span><span class="skill-category">${s.category}</span></div><div class="skill-desc">${s.desc || '暂无描述'}</div></div>`).join('');
+    }
+    function renderMemories() {
+        const list = document.getElementById('memory-list');
+        if (!DATA.memories.length) { list.innerHTML = '<div class="empty-state">🧠 记忆尚在积累中...</div>'; return; }
+        list.innerHTML = DATA.memories.map(m => `<div class="memory-card"><span class="memory-type ${m.type}">${m.typeLabel}</span><div class="memory-content">${m.content}</div></div>`).join('');
+    }
+    function renderTimeline() {
+        const container = document.getElementById('timeline');
+        if (!DATA.timeline.length) { container.innerHTML = '<div class="empty-state">时间线正在构建中...</div>'; return; }
+        container.innerHTML = DATA.timeline.map(t => `<div class="timeline-item"><div class="timeline-date">${t.date}</div><div class="timeline-content"><div class="timeline-title">${t.title}</div><div class="timeline-desc">${t.desc}</div></div></div>`).join('');
+    }
+    function render() {
+        document.getElementById('update-date').textContent = '更新于 ' + new Date().toLocaleString('zh-CN') + ' · ' + new Date().toLocaleDateString('zh-CN', { weekday: 'long' });
+        renderStats(); renderEvolution(); renderCapabilities(); renderSkills(); renderMemories(); renderTimeline();
+    }
+    render();
+    </script>
+</body>
+</html>

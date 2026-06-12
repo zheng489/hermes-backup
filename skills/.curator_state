@@ -1,0 +1,9 @@
+{
+  "last_report_path": "C:\\Users\\郑\\AppData\\Local\\hermes\\logs\\curator\\20260609-160249",
+  "last_run_at": "2026-06-09T16:02:49.567111+00:00",
+  "last_run_duration_seconds": 283.199121,
+  "last_run_summary": "auto: no changes; llm: Consolidation pass complete. Here's the full summary:\n\n---\n\n## Curator Consolidation Summary\n\n**Start**: 98 agent-created skills → **End**: 86 skills (12 archived)\n\n### Clusters Processed\n\n**1. Plan cluster** — `plan` + `writing-plans`\n- Me…\narchived 16 skill(s):\n  • codex → claude-code\n  • debugging-hermes-tui-commands → node-inspect-debugger\n  • github-auth → github-repo-management\n  • github-code-review → github-repo-management\n  • github-issues → github-repo-management\n  • github-pr-workflow → github-repo-management\n  • opencode → claude-code\n  • plan → writing-plans\n  • python-desktop-app → pyside6-desktop-app\n  • apple-notes — pruned (stale)\n  … and 6 more\nfull report: hermes curator status\nkeep an umbrella stable: hermes curator pin claude-code",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 1
+}

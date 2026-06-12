@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / test artifacts
+*.pptx
+*.key
+*.pdf
+export_svg/
+export_png/
+build_editable.py
+
+# Keep the template file
+!assets/builder_template.py

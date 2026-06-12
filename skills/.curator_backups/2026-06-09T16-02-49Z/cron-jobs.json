@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "id": "c956e508bf0d",
+      "name": "\u8fdb\u5316\u6863\u6848\u6bcf\u65e5\u66f4\u65b0",
+      "prompt": "\u8fd0\u884c\u66f4\u65b0\u811a\u672c\u66f4\u65b0 Hermes \u8fdb\u5316\u6863\u6848 HTML\u3002\u6267\u884c\u5b8c\u6bd5\u540e\u544a\u8bc9\u6211\u7ed3\u679c\u3002",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "update_evolution.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "0 9 * * *"
+      },
+      "schedule_display": "0 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-03T00:36:49.304499+08:00",
+      "next_run_at": "2026-06-10T09:00:00+08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    },
+    {
+      "id": "a8db07f17833",
+      "name": "\u6bcf\u5468GitHub\u70ed\u95e8\u9879\u76ee\u63a8\u9001",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "weekly_trending.py",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1",
+        "display": "0 8 * * 1"
+      },
+      "schedule_display": "0 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-09T20:04:40.998424+08:00",
+      "next_run_at": "2026-06-15T08:00:00+08:00",
+      "last_run_at": "2026-06-09T20:05:46.521528+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-06-09T20:05:46.521528+08:00"
+}
