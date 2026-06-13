@@ -71,10 +71,12 @@ unzip -q /tmp/skill.zip -d /tmp/skill-extract
 cp -r /tmp/skill-extract/*/ * ~/AppData/Local/hermes/skills/<name>/
 ```
 
-如果 curl SSL 失败：
+如果 curl 下载的文件不是有效 zip（报错 `End-of-central-directory signature not found`）：
+- 这意味着 GitHub API 返回了非 zip 内容（HTML 错误页、空响应、rate limit 页面等）
+- **不要在这上面浪费调试时间**——这是网络层的深层问题，直接跳到方式3
 
 ```bash
-# 方式3：Python urllib（绕过部分 SSL 问题）
+# 方式3：Python urllib（最可靠，绕过了 git 和 curl 两层的网络/SSL 问题）
 python -c "
 import urllib.request, zipfile, os, tempfile, shutil
 tmp = tempfile.gettempdir()

@@ -13,6 +13,13 @@ tags: [bilibili, youtube, video-notes, ai-transcription, bilinote]
 
 用户发送 Bilibili / YouTube / 小红书 / 抖音 等视频链接，要求生成笔记或总结。
 
+## ⚠️ 铁规（用户纠正沉淀）
+
+1. **必须先加载本 skill** — skill_view(name='bilinote') 是第一步，不可跳过。
+2. **只走 BiliNote API** — 严禁 cv2/帧提取/ffmpeg 等替代方案。
+3. **不要问** — 收到链接直接执行，所有步骤不用询问用户。
+4. **严格顺序** — skill_view → 检查后端 → 检查供应商 → 提交 → 轮询 → 输出 → 存 Obsidian。
+
 ## 前置条件
 
 1. BiliNote 项目已 clone 到本地 (D:/BiliNote 或用户指定目录)
@@ -77,13 +84,15 @@ cd /d/BiliNote/backend && uv pip install funasr torchaudio addict av -i https://
 
 详见 `references/funasr-transcriber.md`。
 
-### 启动
+### 启动（本用户已验证的 Windows 命令）
 
 ```bash
-cd /d/BiliNote/backend && python main.py
+cd /d/BiliNote/backend && source $HOME/AppData/Local/hermes/hermes-agent/venv/Scripts/activate && PYTHONUNBUFFERED=1 python -u main.py
 ```
 
 默认运行在 http://localhost:8483
+
+健康检查：`curl -s -o /dev/null -w "%{http_code}" http://localhost:8483/`（返回 404 表示在跑）
 
 ### 配置 LLM API Key
 
@@ -305,3 +314,4 @@ curl -s -X POST http://localhost:8483/api/generate_note \
 - Docker: ghcr.io/jefferyhcool/bilinote:latest
 - 本仓库的 references/api-details.md：API 返回体完整定义
 - 本仓库的 references/funasr-transcriber.md：FunASR/Paraformer 本地转写方案
+- 本仓库的 references/auto-workflow.md：**本用户专用自动工作流** — 包含完整执行顺序、API 模板、禁止操作
