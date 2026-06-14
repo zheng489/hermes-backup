@@ -94,6 +94,29 @@ stks = fetch(f"/api/qt/clist/get?pn=1&pz=5&po=0&fs=b:{bk_code}&fields=f12,f14,f2
 - **要求包含缠论视角**：中枢位置、背驰信号
 - **每个观点要有数据支撑**：不写空话
 - **客观平实**：不夸张虚假，用词克制
+- **必须附上消息面**：不能留空或写"因网络搜索不可用"。用curl直接爬同花顺/东方财富/Sina新闻头条填充消息面。消息面新闻标题必须与当日数据吻合，逐条分析对市场的影响。
+
+## 文件保存规则
+
+**所有复盘文件（盘前+盘后）必须保存到：**
+```
+E:\Obsidian\Obsidian Vault\股票\复盘\
+```
+
+**文件名格式：**
+- 盘前复盘：`A股盘前复盘_YYYY-MM-DD.md`
+- 盘后复盘：`A股盘后复盘_YYYY-MM-DD.md`
+
+**禁止**保存到 `知识库\` 或 `Hermes记忆\` 目录下。Cron自动任务和手动操作都走这个路径。
+
+## 前后连续性要求（强制）
+
+**写复盘前必须做到：**
+1. 先读取 `股票/复盘/` 目录下的最近一篇复盘，追踪主线演变
+2. 创建"此前预判 vs 实际演变"对照表（至少4-5行）
+3. 追踪题材生命周期：从哪里来到哪里去（启动→发酵→高潮→分歧→退潮）
+4. 做板块前后对比：用表格对比上一日和今日的涨跌幅排行，量化说明资金流动方向
+5. 评估此前预判的准确性，总结教训
 
 ## Cron定时任务与自愈机制（v5）
 
@@ -105,6 +128,7 @@ stks = fetch(f"/api/qt/clist/get?pn=1&pz=5&po=0&fs=b:{bk_code}&fields=f12,f14,f2
 脚本: a_share_recap.py     # v5 自愈版
 模式: agent-driven (script产生结构化数据 → AI agent撰写复盘)
 交付: origin               # 自动推送到当前对话
+保存路径: 股票/复盘/A股盘前复盘_{{DATE}}.md
 ```
 
 ### 自愈机制设计原理
@@ -152,6 +176,28 @@ stks = fetch(f"/api/qt/clist/get?pn=1&pz=5&po=0&fs=b:{bk_code}&fields=f12,f14,f2
 4. Agent收到后搜索网络补全那天的板块/个股/连板数据
 5. 输出完整的复盘（今日 + 每个缺失日）
 
+### 关键设计缺陷：状态文件只跟踪脚本执行，不跟踪Agent完成
+
+**问题：** `a_share_state.json` 的 `processed_dates` 只记录脚本是否成功输出了JSON数据，不记录agent是否成功生成了复盘文章。如果脚本运行成功（标记了processed）但agent在写复盘过程中被中断（权限收回、会话超时、模型错误等），这个日期会被永久标记为"已完成"，下次调度器不会再触发。
+
+**6月12日实例：** 脚本成功输出数据并标记processed → agent开始写复盘 → 用户收回权限 → agent中断 → 复盘没落地 → 调度器认为12日已处理，不再触发。
+
+**修复方案：**
+
+1. **手动补复盘：** 从 `processed_dates` 中移除该日期，重新运行脚本，让agent重新生成。
+2. **改脚本（可选长期修复）：** 在状态文件中增加 `review_completed_dates` 字段，agent完成复盘后通过API通知脚本写入该字段。调度器只在脚本执行日期和复盘完成日期同时存在时才跳过。
+
+**紧急手动补复盘（增加第0步）：**
+
+```bash
+# 0. 先检查状态文件是否有日期标记为processed但复盘未生成
+cat ~/AppData/Local/hermes/scripts/a_share_state.json
+# 若目标日期在processed_dates中但复盘没出来，先移除它
+# 1. 运行脚本获取数据
+python ~/AppData/Local/hermes/scripts/a_share_recap.py
+# 2. 把JSON交给AI agent生成复盘
+```
+
 ### 常见故障排查
 
 **症状：某天复盘没出来**
@@ -161,20 +207,93 @@ stks = fetch(f"/api/qt/clist/get?pn=1&pz=5&po=0&fs=b:{bk_code}&fields=f12,f14,f2
 3. 如果脚本正常输出JSON但复盘没出现，检查 `~/AppData/Local/hermes/logs/agent.log` 中调度器记录
 4. 如果调度器离线超过2小时，自愈机制会在下次运行时自动补上
 
-**紧急手动补复盘：**
+**特别注意：状态文件只跟脚本执行，不跟Agent完成**
+
+`a_share_state.json` 的 `processed_dates` 只记录脚本是否成功输出了JSON数据，不记录agent是否成功生成了复盘文章。如果脚本运行成功（标记了processed）但agent在写复盘过程中被中断（权限收回、会话超时、模型错误等），这个日期会被永久标记为"已完成"，下次调度器不会再触发。
+
+**6月12日实例：** 脚本成功输出数据并标记processed → agent开始写复盘 → 用户收回权限 → agent中断 → 复盘没落地 → 调度器认为12日已处理，不再触发。
+
+**手动补复盘步骤：**
 
 ```bash
-# 1. 手动清除某天的processed标记
-# 编辑 ~/.hermes/scripts/a_share_state.json，从processed_dates中移除那天
-# 2. 运行脚本获取数据
+# 1. 先检查状态文件，若目标日期在processed_dates中但复盘没出来
+cat ~/AppData/Local/hermes/scripts/a_share_state.json
+# 2. 从processed_dates中移除该日期
+# 编辑 a_share_state.json，删掉目标日期
+# 3. 运行脚本获取数据
 python ~/AppData/Local/hermes/scripts/a_share_recap.py
-# 3. 把JSON交给AI agent生成复盘
+# 4. 把JSON输出交给AI agent生成复盘
 ```
+
+## 新闻采集与API回退策略
+
+### 新闻采集（不可留空）
+
+当 `web_search` 工具不可用时，用 `terminal` + `curl` 直接访问中国财经网站采集新闻头条：
+
+```bash
+# 同花顺 - 提取新闻alt属性（推荐，速度快）
+curl -m 15 -s -L -e "https://www.10jqka.com.cn" -H "User-Agent: Mozilla/5.0" \
+  "http://www.10jqka.com.cn/" | grep -oP 'alt="[^"]{10,}"'
+
+# 东方财富新闻API
+curl -m 15 -s -e "https://www.eastmoney.com" -H "User-Agent: Mozilla/5.0" \
+  "https://push.eastmoney.com/api/qt/stock/notify/get?secid=1.000001"
+
+# 新浪财经头条列表
+curl -m 15 -s -L -e "https://finance.sina.com.cn" -H "User-Agent: Mozilla/5.0" \
+  "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=15&page=1"
+```
+
+注意：财联社(cls.cn)和东方财富首页使用Next.js客户端渲染，curl只能拿到JS框架代码，新闻内容不可见。优先使用同花顺（静态HTML渲染）。
+
+### 成交额获取（stock/get接口优于ulist）
+
+`ulist.np` API容易触发速率限制（exit code 52），`stock/get` 接口更稳定且返回更丰富的字段：
+
+```bash
+# 上证指数 - 获取完整的行情+成交额
+curl -m 15 -s -e "https://quote.eastmoney.com" -H "User-Agent: Mozilla/5.0" \
+  "http://push2.eastmoney.com/api/qt/stock/get?secid=1.000001&fields=f43,f44,f45,f46,f47,f48,f57,f58,f113,f114"
+
+# 深证成指 - 同样方法
+curl -m 15 -s -e "https://quote.eastmoney.com" -H "User-Agent: Mozilla/5.0" \
+  "http://push2.eastmoney.com/api/qt/stock/get?secid=0.399001&fields=f43,f44,f45,f46,f47,f48,f57,f58,f113,f114"
+```
+
+关键字段：
+- f43: 当前价×1000（如403151=4031.51）
+- f44: 最高价×1000
+- f45: 最低价×1000
+- f46: 开盘价×1000
+- f47: 成交量（手）
+- f48: 成交额（元） → 除以1e8得亿元
+- f113: 上涨家数
+- f114: 下跌家数
+
+### 指数行情回退策略（当东方财富被限流时）
+
+1. 冷却等待5秒以上再试
+2. 换用新浪财经API（需加Referer头）：
+   ```bash
+   curl -m 15 -s -e "https://finance.sina.com.cn" -H "User-Agent: Mozilla/5.0" \
+     "http://hq.sinajs.cn/list=s_sh000001,s_sz399001,s_sz399006"
+   ```
+   返回格式：`var hq_str_s_sh000001="名称,当前价,涨跌额,涨跌幅%,成交量,成交额"`
+   注意：返回的编码为GBK，直接读取数字即可（中文会乱码）
+3. 换用同花顺10jqka.com.cn首页（静态HTML，可grep提取数据）
+
+### K线API限制
+
+`push2.eastmoney.com/api/qt/stock/kline/get` 在非交易时段对历史日期的K线数据返回空数组（klines=[]），不支持补缺历史数据。不要依赖K线API获取已过去日期的指数数据。对于缺失的历史日期，只能通过新闻搜索或第三方汇总数据来补充。
 
 ## 参考
 
 - 交易手册在 Obsidian `知识库/A股龙头短线交易体系.md`
 - 复盘框架在 Obsidian `知识库/职业短线复盘框架.md`
 - 数据脚本在 `~/AppData/Local/hermes/scripts/a_share_recap.py`
-- cron定时任务每天8:00（工作日）自动运行
+- 复盘文件保存在 `E:\Obsidian\Obsidian Vault\股票\复盘\`
+- cron定时任务工作日每小时运行（7:00-22:00），自动推送对话
 - 故障排查：调度器离线超过2小时会跳过执行窗口，手动补救见上方
+- 东方财富API速率限制与回退策略：`references/api-limits-and-fallbacks.md`
+- 复盘模板：`templates/review-template.md`

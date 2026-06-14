@@ -215,6 +215,46 @@ git add -A && git commit -m "feat: complete [feature name] implementation"
 - Let implementer self-review replace actual review (both are needed)
 - **Start code quality review before spec compliance is PASS** (wrong order)
 - Move to next task while either review has open issues
+- **Give subagents access to MCP tools they don't need** — MCP servers (desktop control, browser automation, home assistant, etc.) are globally available and subagents will discover and use them even if your intent was only web_search or terminal. Always audit what toolsets a subagent actually gets before delegating.
+
+## Toolset Governance for Subagents
+
+### Problem
+
+Subagents inherit ALL available tools by default, including globally-registered MCP servers (desktop control, browser automation, home assistant, etc.). An MCP server like `desktop-control` exposes tools like `mouse_click`, `key_press`, `screenshot`, `type_text` — tools that can control the user's physical computer.
+
+Even when you pass `toolsets=['web']` to `delegate_task`, the MCP tools remain available because they're registered at the system level, not filtered by the toolsets parameter. The subagent may discover them through its tool list and use them as a fallback when the intended tools fail.
+
+### Solution
+
+1. **Before delegating, check what MCP servers are registered:**
+   ```
+   hermes mcp list
+   ```
+   If any MCP server exposes desktop-control or browser-automation tools, either:
+   - Remove it with `hermes mcp remove <name>`, OR
+   - Accept that subagents may use those tools
+
+2. **Set explicit expectation in subagent context:**
+   Add to the context: "You MUST NOT use any desktop-control, mouse, keyboard, screenshot, or browser-automation tools. Use only web_search/web_extract for data gathering."
+
+3. **Audit the tool_trace after delegation:**
+   Check the subagent's tool_trace for any `mcp_desktop_control_*` or `mcp_browser_*` calls. If found, the task result is potentially compromised.
+
+### When This Bites You
+
+- Subagent given `toolsets=['web']` for market data search
+- Web search fails (timeout)
+- Subagent finds `mcp_desktop_control_screenshot`, `mcp_desktop_control_type_text`, `mcp_desktop_control_key_press`
+- Subagent opens the user's browser, navigates to Google, types queries, takes screenshots
+- **Result:** User's ironclad rule ("no mouse/keyboard control") is violated, even though you never intended it
+
+### Fix
+
+The only reliable fix is to remove the offending MCP server:
+```
+hermes mcp remove <name>
+```
 
 ## Handling Issues
 

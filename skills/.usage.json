@@ -3,14 +3,14 @@
     "archived_at": null,
     "created_at": "2026-06-09T18:20:54.433676+00:00",
     "created_by": "agent",
-    "last_patched_at": "2026-06-12T05:34:26.553218+00:00",
-    "last_used_at": "2026-06-12T05:38:05.650903+00:00",
-    "last_viewed_at": "2026-06-12T05:38:05.638403+00:00",
-    "patch_count": 4,
+    "last_patched_at": "2026-06-14T13:02:44.481466+00:00",
+    "last_used_at": "2026-06-14T13:02:39.253958+00:00",
+    "last_viewed_at": "2026-06-14T13:02:39.245354+00:00",
+    "patch_count": 14,
     "pinned": false,
     "state": "active",
-    "use_count": 6,
-    "view_count": 6
+    "use_count": 14,
+    "view_count": 14
   },
   "academic-homework": {
     "archived_at": null,
@@ -146,14 +146,14 @@
     "archived_at": null,
     "created_at": "2026-06-09T12:21:26.620914+00:00",
     "created_by": "agent",
-    "last_patched_at": "2026-06-13T14:12:33.110370+00:00",
-    "last_used_at": "2026-06-13T14:12:01.587633+00:00",
-    "last_viewed_at": "2026-06-13T14:12:01.577759+00:00",
-    "patch_count": 29,
+    "last_patched_at": "2026-06-14T13:45:22.801426+00:00",
+    "last_used_at": "2026-06-14T13:43:08.517334+00:00",
+    "last_viewed_at": "2026-06-14T13:43:08.509453+00:00",
+    "patch_count": 30,
     "pinned": false,
     "state": "active",
-    "use_count": 31,
-    "view_count": 31
+    "use_count": 34,
+    "view_count": 34
   },
   "blogwatcher": {
     "archived_at": null,
@@ -433,13 +433,13 @@
     "created_at": "2026-06-02T15:42:53.893895+00:00",
     "created_by": null,
     "last_patched_at": null,
-    "last_used_at": "2026-06-09T08:29:02.839474+00:00",
-    "last_viewed_at": "2026-06-09T08:29:02.830578+00:00",
+    "last_used_at": "2026-06-14T12:23:18.724040+00:00",
+    "last_viewed_at": "2026-06-14T12:23:18.712051+00:00",
     "patch_count": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 8,
-    "view_count": 8
+    "use_count": 9,
+    "view_count": 9
   },
   "hermes-agent-skill-authoring": {
     "archived_at": null,
@@ -510,14 +510,14 @@
     "archived_at": null,
     "created_at": "2026-06-09T07:41:17.621758+00:00",
     "created_by": null,
-    "last_patched_at": "2026-06-11T20:00:03.880440+00:00",
-    "last_used_at": "2026-06-11T19:59:45.784187+00:00",
-    "last_viewed_at": "2026-06-11T19:59:45.735586+00:00",
-    "patch_count": 9,
+    "last_patched_at": "2026-06-14T12:33:57.718880+00:00",
+    "last_used_at": "2026-06-14T12:33:29.775470+00:00",
+    "last_viewed_at": "2026-06-14T12:33:29.765877+00:00",
+    "patch_count": 11,
     "pinned": false,
     "state": "active",
-    "use_count": 7,
-    "view_count": 7
+    "use_count": 8,
+    "view_count": 8
   },
   "hermes-s6-container-supervision": {
     "archived_at": null,
@@ -575,14 +575,14 @@
     "archived_at": null,
     "created_at": "2026-06-09T09:01:14.807512+00:00",
     "created_by": null,
-    "last_patched_at": null,
-    "last_used_at": "2026-06-09T09:01:14.816901+00:00",
-    "last_viewed_at": "2026-06-09T09:01:14.807512+00:00",
-    "patch_count": 0,
+    "last_patched_at": "2026-06-14T12:34:04.991580+00:00",
+    "last_used_at": "2026-06-14T12:33:28.764287+00:00",
+    "last_viewed_at": "2026-06-14T12:33:28.755510+00:00",
+    "patch_count": 2,
     "pinned": false,
     "state": "active",
-    "use_count": 1,
-    "view_count": 1
+    "use_count": 5,
+    "view_count": 5
   },
   "ideation": {
     "archived_at": null,
@@ -1095,14 +1095,14 @@
     "archived_at": null,
     "created_at": "2026-06-09T16:02:51.210265+00:00",
     "created_by": null,
-    "last_patched_at": null,
-    "last_used_at": "2026-06-09T16:03:44.329492+00:00",
-    "last_viewed_at": "2026-06-09T16:03:44.317564+00:00",
-    "patch_count": 0,
+    "last_patched_at": "2026-06-14T12:50:35.591268+00:00",
+    "last_used_at": "2026-06-14T12:49:59.259044+00:00",
+    "last_viewed_at": "2026-06-14T12:49:59.249427+00:00",
+    "patch_count": 1,
     "pinned": false,
     "state": "active",
-    "use_count": 1,
-    "view_count": 1
+    "use_count": 2,
+    "view_count": 2
   },
   "systematic-debugging": {
     "archived_at": null,

@@ -60,6 +60,7 @@ E:\Obsidian\Obsidian Vault\.obsidian\plugins\<插件名>\
 
 - `references/book-to-notes.md` — 从书籍 → Obsidian 知识笔记的完整工作流
 - `references/move-vault.md` — Windows 下搬迁 Obsidian Vault 的完整步骤（含 Python/robocopy 方法、中文路径兼容性）
+- `references/capture-ideas.md` — 「稀奇古怪想法」自动捕获工作流：当用户提出新想法时，自动归档到 Obsidian 的待评估/已评估目录，同步更新 INDEX
 
 ## 文件夹组织规范（重要）
 
